@@ -1,0 +1,239 @@
+/* Base Styling (Essential Snippets) */
+:root {
+    --bg-color: #1f242d;
+    --second-bg-color: #323946;
+    --text-color: #fff;
+    --main-color: #0ef; /* Your accent color */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Link from Google Fonts */
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Header/Navbar Styling */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.navbar a {
+    font-size: 1.7rem;
+    color: var(--text-color);
+    margin-left: 4rem;
+    transition: .3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--main-color);
+}
+
+/* General Section Styling */
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+}
+
+.heading {
+    text-align: center;
+    font-size: 4.5rem;
+}
+
+.heading span {
+    color: var(--main-color);
+}
+
+/* The Projects Grid (using Flexbox or Grid) */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Responsiveness (Crucial for "Perfect" portfolio) */
+@media (max-width: 1200px) {
+    html {
+        font-size: 55%; /* Scale down font for slightly smaller screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 2rem 3%;
+    }
+    #menu-icon {
+        display: block; /* Show menu icon on small screens */
+    }
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem 3%;
+        background: var(--second-bg-color);
+        border-top: .1rem solid rgba(0, 0, 0, .2);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .2);
+        display: none; /* Hide by default */
+    }
+    .navbar.active {
+        display: block; /* Show when menu icon is clicked */
+    }
+    .navbar a {
+        display: block;
+        font-size: 2rem;
+        margin: 1.5rem 0;
+    }
+}
+
+/* ... more CSS for other sections ... */
+
+/* Contact Section */
+.contact {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+
+.contact .heading {
+    margin-bottom: 3rem;
+}
+
+.contact form {
+    max-width: 900px;
+    margin: 0 auto 6rem;
+    background: rgba(255,255,255,0.03);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.contact .input-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.contact input[type="text"],
+.contact input[type="email"],
+.contact input[type="number"],
+.contact input[type="tel"],
+.contact textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-color);
+    font-size: 1.6rem;
+    transition: box-shadow .15s ease, transform .08s ease;
+}
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+    color: rgba(255,255,255,0.55);
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    box-shadow: 0 6px 18px rgba(14,238,255,0.08), 0 0 0 3px rgba(14,238,255,0.06);
+    transform: translateY(-1px);
+    background: rgba(255,255,255,0.02);
+}
+
+.contact textarea {
+    resize: vertical;
+    min-height: 160px;
+    margin-bottom: 1.2rem;
+    padding-top: 1rem;
+}
+
+.contact .btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--main-color), #66f0ff);
+    color: #041018;
+    padding: 0.9rem 2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+.contact .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(14,238,255,0.12);
+    filter: brightness(1.03);
+}
+
+/* Single column on small screens */
+@media (max-width: 768px) {
+    .contact form {
+        padding: 2rem 1.4rem;
+        margin-bottom: 4rem;
+    }
+    .contact .input-box {
+        grid-template-columns: 1fr;
+    }
+    .heading {
+        font-size: 3.6rem;
+    }
+}
+
+/* Home social media FAB icons */
+.home .social-media {
+    display: flex;
+    gap: 1.4rem;
+    margin-top: 1.6rem;
+}
+
+.home .social-media a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px; /* larger hit area */
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    color: var(--text-color);
+    font-size: 2.2rem; /* bigger icon */
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.home .social-media a:hover,
+.home .social-media a:focus {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    background: linear-gradient(90deg, rgba(14,238,255,0.08), rgba(102,240,255,0.06));
+    color: var(--main-color);
+}
+
+@media (max-width: 480px) {
+    .home .social-media a {
+        width: 54px;
+        height: 54px;
+        font-size: 1.9rem;
+    }
+}
